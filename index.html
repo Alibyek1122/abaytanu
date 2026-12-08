@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1226">
+  <title>Абайтану — Абаймен бірге ойлан</title>
+  <meta name="description" content="Өмірлік сұрағыңа Абайдың түпнұсқа қара сөздерінен расталған үзінді тауып, оны Ақыл, Қайрат және Жүрек тұрғысынан талдайтын платформа.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Onest:wght@400;500;600&display=swap&subset=cyrillic,cyrillic-ext" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <a href="#app" class="sr-only">Негізгі мазмұнға өту</a>
+
+  <div id="intro" hidden aria-label="Кіріспе анимация" role="dialog" aria-modal="true">
+    <canvas aria-hidden="true"></canvas>
+    <span class="intro-hint" aria-hidden="true">Абайдың қара сөздерінен</span>
+    <button class="btn btn-sm skip" type="button">Өткізу</button>
+    <div class="intro-title">
+      <h2 class="h1">Абайтану</h2>
+      <p>Сұрағыңды қой. Абаймен бірге ойлан.</p>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#/" aria-label="Абайтану — басты бет">
+        <svg viewBox="-100 -100 200 200" fill="none" stroke="currentColor" aria-hidden="true"><circle r="92" stroke-width="7"/><g stroke-width="7"><path d="M-78 -24 Q0 -38 78 -24"/><path d="M-80 4 Q0 -10 80 4"/><path d="M-24 -78 Q-38 0 -24 78"/><path d="M4 -80 Q-10 0 4 80"/></g></svg>
+        Абайтану
+      </a>
+      <nav aria-label="Негізгі мәзір">
+        <ul class="nav-links">
+          <li><a data-nav href="#/">Басты бет</a></li>
+          <li><a data-nav href="#/ask">Сұрақ қою</a></li>
+          <li><a data-nav href="#/library">Кітапхана</a></li>
+          <li><a data-nav href="#/hikmet">Күннің хикметі</a></li>
+          <li><a data-nav href="#/journal">Ой күнделігі</a></li>
+          <li><a data-nav href="#/magazine">Журнал</a></li>
+          <li><a data-nav href="#/projects">Жобалар</a></li>
+        </ul>
+      </nav>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">Мәзір</button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Мобильді мәзір">
+      <ul>
+        <li><a data-nav href="#/">Басты бет</a></li>
+        <li><a data-nav href="#/ask">Сұрақ қою</a></li>
+        <li><a data-nav href="#/library">Кітапхана</a></li>
+        <li><a data-nav href="#/hikmet">Күннің хикметі</a></li>
+        <li><a data-nav href="#/journal">Ой күнделігі</a></li>
+        <li><a data-nav href="#/magazine">Біздің журнал</a></li>
+        <li><a data-nav href="#/projects">Командалық жобалар</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>Абайтану</h2>
+        <p>Абайдың ойлары арқылы өз сұрағыңа жауап іздеуге арналған оқу платформасы.</p>
+        <p><button class="linkbtn" id="replayIntro" type="button">Кіріспені қайта көру</button></p>
+      </div>
+      <div>
+        <h2>Дереккөздер</h2>
+        <p>Қара сөздер мәтіні: <a href="https://www.abai.institute/qara-sozder" target="_blank" rel="noopener">«Тіл-Қазына» орталығы, abai.institute</a></p>
+        <p>Портрет: <a href="https://commons.wikimedia.org/wiki/File:Abai_Kunanbaev.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, қоғамдық игілік. Түсі өңделген, пропорциясы сақталған.</p>
+      </div>
+      <div>
+        <h2>Ескерту</h2>
+        <p>Түсіндірмелер — ЖИ талдауы, Абайдың сөзі емес. Қара сөздер жинақтан, ал интернет үзінділері Wikisource-тегі тиісті шығарманың нұсқасынан алынады. Сұрақты талдау үшін ол Gemini қызметіне жіберіледі; жеке немесе құпия мәлімет енгізбе.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-wrap" id="toasts" aria-live="polite" role="status"></div>
+
+  <script src="./js/data-qara-soz.js"></script>
+  <script src="./js/data-content.js"></script>
+  <script src="./js/daily-content.js"></script>
+  <script src="./js/portrait-data.js"></script>
+  <script src="./js/intro.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

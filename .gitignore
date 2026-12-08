@@ -1,0 +1,10 @@
+
+.env
+.env.*
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+*_backup.py
+*_working.py
+*_before_*.js
