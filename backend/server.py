@@ -73,22 +73,52 @@ def search_hints(question):
     scored.sort(key=lambda x:-x[0])
     return [ref for _,ref in scored[:12]]
 
-def gemini_request(body,key):
-    req = Request(f'https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent',data=json.dumps(body,ensure_ascii=False).encode(),headers={'Content-Type':'application/json','x-goog-api-key':key},method='POST')
-    for attempt in range(3):
+def gemini_request(body, key):
+    models = list(dict.fromkeys([
+        MODEL,
+        "gemini-3.5-flash-lite",
+        "gemini-3.8-flash"
+    ]))
+
+    for model in models:
+        print(f"Trying Gemini: {model}", flush=True)
+
+        req = Request(
+            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+            data=json.dumps(body, ensure_ascii=False).encode(),
+            headers={
+                "Content-Type": "application/json",
+                "x-goog-api-key": key
+            },
+            method="POST"
+        )
+
         try:
-            with urlopen(req, timeout=60) as r:
-                return json.load(r)
+            with urlopen(req, timeout=30) as r:
+                result = json.load(r)
+                print(f"SUCCESS: {model}", flush=True)
+                return result
+
         except HTTPError as e:
-            code=e.code
+            code = e.code
             e.close()
-            if code in (500,502,503,504) and attempt<2:
-                time.sleep(1 << attempt)
+            print(f"FAILED: {model}, HTTP {code}", flush=True)
+
+            if code in (500, 502, 503, 504, 429, 404):
+                time.sleep(1)
                 continue
-            messages = {400:'Gemini сұранысты қабылдамады (400). Модель мен API параметрін тексер.',401:'API кілті жарамсыз (401).',403:'Gemini API рұқсаты немесе кілті жарамсыз (403).',404:'Gemini моделі табылмады (404). GEMINI_MODEL мәнін тексер.',429:'Gemini сұраныс лимиті аяқталды (429). Кейін қайтала.',503:'Gemini уақытша қолжетімсіз (503). Автоматты қайталау да сәтсіз болды.'}
-            raise RuntimeError(messages.get(code, f'Gemini API қатесі ({code}).')) from None
+
+            raise RuntimeError(
+                f"Gemini API қатесі ({code})."
+            ) from None
+
         except (URLError, TimeoutError):
-            raise RuntimeError('Gemini серверіне қосылу мүмкін болмады. Интернетті тексер.') from None
+            print(f"Connection failed: {model}", flush=True)
+            continue
+
+    raise RuntimeError(
+        "Барлық Gemini модельдері уақытша қолжетімсіз."
+    )
 
 def analyze(question, topic):
     key = os.getenv('GEMINI_API_KEY','').strip()
